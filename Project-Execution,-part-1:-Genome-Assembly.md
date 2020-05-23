@@ -33,7 +33,7 @@ The software I use, **FastQC** has a variety of graphical depictions of read qua
    * quality scores of base calling - in encoded as ASCII character; the character varies depending on what Phred quality score was used (e.g. Phred+33)  
 
 To check if the reads are single or paired end, you can look at the number of files with reads and at the reads within the files. If the reads are paired end, then you would have 2 de-interleaved files, one for each pair (e.g. R1.fastq and R2.fastq). Else, if you have just one file, one can parse through the data to make sure all the IDs are unique. If they are not unique, you have paired ends in an interleaved file.   
-`module load bioinfo-tools`  
+`module load bioinfo-tools`   
 `module load samtools`  
 `zcat E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head` # check the first few lines to get a sense of the IDs  
    * in my case, the first ID is: '@FCC171FACXX'  
