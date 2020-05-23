@@ -34,6 +34,9 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
       * the summary of contig lengths.  
 
   * <prefix>.contigs.fasta - assembled sequence where contigs are the primary output  
+  * <prefix>.contigs.fasta - all reads which could be assembled and is the primary assembly, including both unique and repetitive elements.  
+  * <prefix>.unitigs.fasta - Contigs, split at alternate paths in the graph  
+  * <prefix>.unassembled.fasta - Reads and low-coverage contigs which could not be incorporated into the primary assembly   
 
 * results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
