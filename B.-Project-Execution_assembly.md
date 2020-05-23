@@ -8,7 +8,7 @@ The first of the three main analysis to be done is genome assembly on _E. faeciu
      1) QC for Illumina  
      2) Trimming Illumina?  
   
-Since FastQ and Trimmomatic are not good for long reads, I will only do [QC on Illumina](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/wiki/B.-Project-Execution_assembly%3A-1.-Quality-control_DNA#qc-for-illumina) short reads.  
+Since FastQC and Trimmomatic are not good for long reads, I will only do [QC on Illumina](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/wiki/B.-Project-Execution_assembly%3A-1.-Quality-control_DNA#qc-for-illumina) short reads.  
   
 2. do assembly on long reads (PacBio, Nanopore) and include Illumina reads for polishing:    
    A) genome assembly with **Canu** using (cleaned) reads  
