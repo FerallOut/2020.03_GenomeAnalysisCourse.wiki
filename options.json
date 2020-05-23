@@ -7,6 +7,7 @@
   "rules": {
     "exclude": [],
     "order": [
+      "Home.md",
       "A.-Project-Planning,-workflow-and-data-management.md",
       "B.-Project-Execution.md",
       "B.-Project-Execution:-1_Quality-control_DNA.md",
