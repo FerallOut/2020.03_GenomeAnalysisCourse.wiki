@@ -31,10 +31,10 @@ To **check if the reads are single or paired end**, you can look at the number o
 What is the accepted minimal quality for a read? It varies on the overall quality of the sequencing and the amount of data you have. For the various modules, there are different pass/fail parameters. For example, per base quality raises an error if the median value is < 25.  
   
    * basic command:  
-  'fastqc [-o output dir] [--(no)extract] [-f fastq|bam|sam] [-c contaminant file] seqfile1 .. seqfileN'  
+  `fastqc [-o output dir] [--(no)extract] [-f fastq|bam|sam] [-c contaminant file] seqfile1 .. seqfileN`  
 ***  
-  
-     ### 1) QC for Illumina  
+  .
+### 1) QC for Illumina  
   * code in file: '1_DNA_fastqc_Illumina.sh'   
   * The quality of the reads in the 2 files:  
     * the reads have passed all the QC modules without triggering any warning or alert  
@@ -58,7 +58,7 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
   
 ***
 
-     ### 2) QC for PacBio  
+### 2) QC for PacBio   
   * code in file: '1a_DNA_trimmomatic_Illumina.sh' 
 ***
 
