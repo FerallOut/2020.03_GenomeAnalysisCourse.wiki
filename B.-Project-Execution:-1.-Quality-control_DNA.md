@@ -3,6 +3,13 @@ Low quality input data can lead to errors or artefacts later in the subsequent a
   
 The software I use, **FastQC** has a variety of graphical depictions of read quality. It can take in 'BAM', 'SAM' or 'FastQ' files. In my case, I have '.fq' files that are structured like this:  
    * a sequence identifier with information about the sequencing run and the cluster (starts with **@**)
+      * Instrument ID (FCC171FACXX)  
+      * Flowcell Lane (2)  
+      * tile number within the flowcell lane (1101)  
+      * X-position (2120)
+      * Y-position (2201)
+      * #CTTCCTCC - index number for a multiplexed sample
+      * /1 - shows the member of a pair in a pair-read
    * sequence
    * a separator
    * quality scores of base calling - in encoded as ASCII character; the character varies depending on what Phred quality score was used (e.g. Phred+33)  
