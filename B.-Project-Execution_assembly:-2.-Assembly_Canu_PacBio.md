@@ -34,16 +34,16 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 
   
 * <prefix>.contigs.fasta - assembled sequence where contigs are the primary output  
-~~~
+
 * results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
 * found 9 contigs  
-~~~
+
 Notes:
 - Paper III: The software may detect that the quality of the PacBio reads
 is not as high as it would be optimal, and stop the assembly. To avoid
 that, you can use the option ‘ ​ stopOnReadQuality=false​ ’.
-~~~
+
 o think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
 - What intermediate steps generate informative output about the assembly?
