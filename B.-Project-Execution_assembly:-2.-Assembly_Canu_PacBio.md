@@ -1,7 +1,34 @@
 ## Genome assembly with Canu on PacBio long reads
 
-Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for long-read reads.
+Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for long-read reads.  
+  
 
+
+
+* basic command:  
+```canu [-correct | -trim | -assemble | -trim-assemble] \  
+  [-s <assembly-specifications-file>] \  
+   -p <assembly-prefix> \  
+   -d <assembly-directory> \  
+   genomeSize=<number>[g|m|k] \  
+   [other-options] \  
+   [-pacbio-raw | -pacbio-corrected | -nanopore-raw | -nanopore-corrected] *fastq```  
+  
+* code in file: '2_DNA_Canu_PacBio.sh'  
+  
+* you get the following files:  
+files:
+  
+  * <prefix>.report - status messages, execution logs, Most of the analysis   
+      * the histogram of read lengths  
+      * the histogram of k-mers in the raw and corrected reads  
+      * the summary of corrected data   
+      * summary of overlaps  
+      * the summary of contig lengths.  
+  
+You can use the k-mer corrected read histograms with tools like GenomeScope to estimate heterozygosity and genome size. In particular, histograms with more than 1 peak likely indicate a heterozygous genome. See the Canu FAQ for some suggested parameters.  
+  
+* <prefix>.contigs.fasta - assembled sequence where contigs are the primary output  
 ~~~
 Notes:
 - Paper III: The software may detect that the quality of the PacBio reads
