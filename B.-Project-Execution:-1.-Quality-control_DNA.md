@@ -1,6 +1,4 @@
-## Project Execution
-
-### 1. Quality control with **FastQC**:  
+## 1. Quality control with **FastQC**:  
 Low quality input data can lead to errors or artefacts later in the subsequent analysis steps. Therefore we need to check the quality of the data and if necessary, to remove parts of the reads or ever complete reads, if they are below the threshold we set. Other problems might be the presence of adapters in the reads. Recheck by doing another quality control.  
 The software I use, **FastQC** has a variety of graphical depictions of read quality. It can take in 'BAM', 'SAM' or 'FastQ' files. In my case, I have '.fq' files that are structured like this:  
    * a sequence identifier with information about the sequencing run and the cluster (starts with **@**)
