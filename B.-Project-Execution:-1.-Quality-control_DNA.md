@@ -52,10 +52,10 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
   - **sequence duplication levels** shows that most of the DNA sequences are unique (~83% and ~84% respectively);  
   - no **adapter sequences** were identified in the reads.    
     
-Full reports:  
+**Full reports: ** 
 &emsp; &emsp; [Report_Illumina_file1](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/E745-1.L500_SZAXPI015146-56_1_clean_fastqc.pdf) &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; [Report_Illumina_file2](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/E745-1.L500_SZAXPI015146-56_2_clean_fastqc.pdf)  
   
-The main figures:  
+**The main figures:**  
   
 ![Report_Illumina](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/report_inkscape1.png) 
   
