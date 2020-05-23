@@ -7,11 +7,7 @@
   "rules": {
     "exclude": [],
     "order": [
-      "Home.md",
-      "Project-Planning:-workflow-and-data-management.md",
-      "Project-Execution.md",
-      "Project-Execution:-Genome-assembly_Canu.md",
-      "Project-Execution:-Quality-control_DNA.md"
+      "Home.md"
     ]
   },
   "separator": ":-",
