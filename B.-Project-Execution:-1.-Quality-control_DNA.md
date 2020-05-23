@@ -33,7 +33,7 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
    * basic command:  
   `fastqc [-o output dir] [--(no)extract] [-f fastq|bam|sam] [-c contaminant file] seqfile1 .. seqfileN`  
 ***  
-  .
+
 ### 1) QC for Illumina  
   * code in file: '1_DNA_fastqc_Illumina.sh'   
   * The quality of the reads in the 2 files:  
@@ -56,22 +56,21 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
   
 ![Report_Illumina](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/report_inkscape1.png) 
   
+* since the quality of the Illumina reads is very good, **I will not trim the reads at all**.  
 ***
 
 ### 2) QC for PacBio   
-  * code in file: '1a_DNA_trimmomatic_Illumina.sh' 
-***
-
-     1) QC for NanoBio
-  * code in file: '1a_DNA_trimmomatic_Illumina.sh' 
-***
+  * code in file: '1_DNA_fastqc_PacBio.sh'  
+***  
+  
+### 3) QC for NanoBio  
+  * code in file: '1_DNA_fastqc_NanoBio.sh'  
+***  
 
 Extra-questions to answer
 
 - How is the quality of your data?
 - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
-     1) QC for Illumina
-     2) Trimming Illumina?
      3) QC for PacBio
      4) Trimming for PacBio
      5) QC for NanoPore
