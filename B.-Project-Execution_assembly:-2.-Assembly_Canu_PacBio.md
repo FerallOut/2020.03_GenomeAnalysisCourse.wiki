@@ -19,7 +19,8 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
    -d <assembly-directory> \  
    genomeSize=<number>[g|m|k] \  
    [other-options] \  
-   [-pacbio-raw | -pacbio-corrected | -nanopore-raw | -nanopore-corrected] *fastq```  
+   [-pacbio-raw | -pacbio-corrected | -nanopore-raw | -nanopore-corrected] *fastq  
+```  
   
 
 * code in file: '2_DNA_Canu_PacBio.sh'  
