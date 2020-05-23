@@ -34,7 +34,8 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
   `fastqc [-o output dir] [--(no)extract] [-f fastq|bam|sam] [-c contaminant file] seqfile1 .. seqfileN`  
 ***  
 
-### 1) QC for Illumina  
+### QC for Illumina  
+Since FastQC and Trimmomatic are not suitable for long reads, I will only look at the quality of the Illumina short reads.  
   * code in file: '1_DNA_fastqc_Illumina.sh'   
   * The quality of the reads in the 2 files:  
     * the reads have passed all the QC modules without triggering any warning or alert  
