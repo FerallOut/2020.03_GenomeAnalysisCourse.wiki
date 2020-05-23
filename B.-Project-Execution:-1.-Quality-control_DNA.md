@@ -23,7 +23,7 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
 ***
 
      1) QC for Illumina
-  * code in file: '1a_DNA_trimmomatic_Illumina.sh' 
+  * code in file: '1_DNA_fastqc_Illumina.sh' 
 
 ***
 
