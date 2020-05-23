@@ -38,6 +38,10 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 
 * results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
+* in the '[CORRECTION/LAYOUT]' table, we can see that around 79% of the reads had at least 1 overlap.  
+* we see that a total of 154.1x of raw bases are candidates for correction (in the 'evidence' column), which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).  
+* in the 'rescued' columns, we get data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
+* in the 'uncorrected' columns, we get data regarding reads too short to be corrected.
 * found 9 contigs  
 
 Notes:
