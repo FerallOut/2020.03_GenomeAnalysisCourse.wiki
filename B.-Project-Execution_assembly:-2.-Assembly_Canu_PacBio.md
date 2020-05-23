@@ -1,0 +1,1 @@
+## Genome assembly with Canu on PacBio and Illumina reads
