@@ -1,4 +1,2 @@
-some text
-
-more etextxk
+## Genome assembly with SPAdes on Illumina short reads
 
