@@ -2,9 +2,9 @@
   
 Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for Nanopore or PacBio long-read reads. It operates in three phases:   
   * correction - to improve the accuracy of bases in reads   
-  * trimming - removes adapters and low quality reads  
+  * trimming - removes adapters and low quality reads   
   * assembly - orders the reads into contigs, generate consensus sequences and create graphs of alternate paths  
-* It is possible to run exactly one task by using the -correct, -trim or -assemble options. These options can be useful if you want to correct reads once and try many different assemblies.  
+(It is possible to separately run one of the tasks by using the -correct, -trim or -assemble options. These options can be useful if you want to correct reads once and try many different assemblies.)  
   
 
 * Input: FASTA or FASTQ, uncompressed or compressed with gzip (.gz), bzip2 (.bz2) or xz (.xz)  
@@ -33,15 +33,16 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
       * summary of overlaps  
       * the summary of contig lengths.  
 
-  
-* <prefix>.contigs.fasta - assembled sequence where contigs are the primary output  
+  * <prefix>.contigs.fasta - assembled sequence where contigs are the primary output  
 
 * results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
-* in the '[CORRECTION/LAYOUT]' table, we can see that around 79% of the reads had at least 1 overlap.  
-* we see that a total of 154.1x of raw bases are candidates for correction (in the 'evidence' column), which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).  
-* in the 'rescued' columns, we get data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
-* in the 'uncorrected' columns, we get data regarding reads too short to be corrected.
+* '[CORRECTION/LAYOUT]' columns: around 79% of the reads had at least 1 overlap.  
+* 'evidence' column: a total of 154.1x of raw bases are candidates for correction, which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).  
+* 'rescued' columns: data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
+* 'uncorrected' columns, we get data regarding reads too short to be corrected.  
+![The histograms from Canu PacBio](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default_histo.png)  
+* for each columns we get statistics, such as N50.  
 * found 9 contigs  
 
 Notes:
