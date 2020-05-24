@@ -14,4 +14,4 @@ paired-end reads, mate-pairs and unpaired reads. SPAdes performs trimming of the
       * <output_dir>/contigs.paths contains paths in the assembly graph corresponding to contigs.fasta (see details below)  
       * <output_dir>/scaffolds.paths contains paths in the assembly graph corresponding to scaffolds.fasta (see details below)    
   
-   * For downstream analysis, use 'scaffolds.fasta'  
+   * For downstream analysis and scaffold evaluation with Quast and Mummerplot, use 'scaffolds.fasta'  
