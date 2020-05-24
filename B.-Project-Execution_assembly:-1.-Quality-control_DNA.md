@@ -36,7 +36,7 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
 
 ### QC for Illumina  
 Since FastQC and Trimmomatic are not suitable for long reads, I will only look at the quality of the Illumina short reads.  
-  * code in file: '1_DNA_fastqc_Illumina.sh'   
+  * code in file: ['1_DNA_fastqc_Illumina.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/1_DNA_fastqc_Illumina.sh)   
   * The quality of the reads in the 2 files:  
     * the reads have passed all the QC modules without triggering any warning or alert  
     * for file 1 (E745-1.L500_SZAXPI015146-56_1_clean.fq.gz), **base quality** varies between 28 and 41, showing that the reads have a high quality.  
