@@ -1,6 +1,6 @@
-## Genome assembly with Canu on PacBio long reads and assembly evaluation  
+## Genome assembly with Canu on PacBio long reads and assembly polishing
 
-### Genome assembly  
+### Genome assembly with Canu 
 Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for Nanopore or PacBio long-read reads.  
 
 * code in file: ['2_DNA_Canu_PacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/2_DNA_Canu_PacBio.sh)  
@@ -93,6 +93,8 @@ cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|"
 |pE745-6	|65,558|tig 10|27,295|no|
 |||tig 13|9,287|no|
 ***
-### Mapping of Illumina short reads to the assembly  
+One advantage of the long read technology is that it decreases substantially the difficulties related to the order in which the reads have to be assembled in. However, these reads are more prone to errors compared to short reads. In order to improve the assembly, we can polish the assembly by first mapping the short Illumina reads to the assembly using **BWA-MEM** and then correcting the errors with **Pilon**.
 
+### Mapping of Illumina short reads to the assembly  
+* 
 ***
