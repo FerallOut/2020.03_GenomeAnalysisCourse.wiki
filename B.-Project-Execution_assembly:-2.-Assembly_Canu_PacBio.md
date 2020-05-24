@@ -98,6 +98,7 @@ One advantage of the long read technology is that it decreases substantially the
 ### Mapping of Illumina short reads to the assembly  
    * code in file: ['4_DNA_BWA_on_CanuPacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/4_DNA_BWA_on_CanuPacBio.sh)
    * BWA first needs to construct the FM-index for the contigs resulted from Canu on PacBio sequences. Then the alignment algorithms are invoked with sub-command 'mem' for the BWA-MEM algorithm and it works by seeding alignments with maximal exact matches (MEMs) and then extending seeds with the affine-gap Smith-Waterman algorithm (SW).'samtools sort' outputs directly to 'bam' (no need for separate 'sam' to 'bam' conversion).  
+  
 ***
 ### Assembly correction with Pilon
    * code in file: ['5_DNA_Pilon_on_CanuPacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/5_DNA_Pilon_on_CanuPacBio.sh)  
