@@ -17,10 +17,12 @@ For this purpose, I will use 2 methods to assess the quality of my assemblies: *
 |Largest contig|-|2,775,618|986,763|  
 |Total length|3,052,572|3,166,158|3,135,284|   
 |CG %|37.87|37.73|37.67|   
-|N50|-|2,775,618|840,748|   
+|N50|-|2,775,618|840,748|  
+|L50|-|1|2|     
 |Genome fraction %|-|87.353|87.131|  
   
-
+When comparing the results from the assembly obtained from Canu with PacBio sequences with the one from SPAdes with Nanopore and Illumina sequences, I can see that Canu produced less contigs, had the larger N50. So Canu in this case performed better. If I compare the overall results from these assemblers with the reference genome, I can see that the GC content is pretty similar, but my assemblies are longer than the reference genome.  
+![Quast results DNA](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/3_6_quast.png)
 
 3. Why do you think your assembly is better/worse than the public one?
 4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected?
