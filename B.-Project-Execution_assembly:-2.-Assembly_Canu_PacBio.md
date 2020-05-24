@@ -11,7 +11,9 @@ Questions:
       * the histogram of k-mers in the raw and corrected reads  
       * the summary of corrected data   
       * summary of overlaps  
-      * the summary of contig lengths.  
+      * the summary of contig lengths 
+      * statistics such as N50.  
+ 
    * In this case I got the following results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
       * 'correction/layout' columns: around 79% of the reads had at least 1 overlap.  
@@ -40,16 +42,39 @@ Questions:
 6. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?  
    * A 'k-mer' is a contiguous sequence of k bases. The reads are split into k-mers to be used in a De Bruijn graph. 
    * The smaller the k-mer seed, the more likely it is to make 'k-1' overlaps to create vertexes in a De Bruijn graph and it also decreases the amount of space required to store DNA sequence. On the other hand, smaller k-mers can make the reconstruction of the sequence more difficult and slower because it increases path ambiguity. By chunking down the DNA, information is lost because longer pieces of DNA are more likely to be unique and thus help reconstruct the DNA better.  
-   * On the other hand, a bigger k-mer increase the amount of memory needed to store the DNA sequence but it decreases the speed of the process because there is less ambiguity. But since finding a 'k-1' overlap is decreased, you can have more disjoints in the reads, which might mean more smaller contigs. However it is a better approach in areas with repeats.  
+   * Choosing a bigger k-mer increase the amount of memory needed to store the DNA sequence but it decreases the speed of the process because there is less ambiguity. But since finding a 'k-1' overlap is decreased, you can have more disjoints in the reads, which might mean more smaller contigs. However it is a better approach in areas with repeats.  
   
 7. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?  
+   * The read correction task will replace the original noisy read sequences with consensus sequences computed from overlapping reads.  
+  
 8. How different do different assemblers perform for the same data?  
 9. Can you see any other letter appart from AGTC in your assembly? If so, what are those?  
 
 
-  
+  * going back to the results I got from Canu, the histograms show a nice unimodal distribution of the reads.    
 ![The histograms from Canu PacBio](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default_histo.png)  
-  * for each columns we get statistics, such as N50.  
+  
+  * I know that I obtained 9 contigs and that one is close to the size of the bacterial chromosome (2.77 Mbp). To get more information about it, I can look in the 'canu_pacbio.contigs.layout.tigInfo' file.  
+```
+cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|"
+```  
+#tigID|tigLen|coverage|tigClass|sugRept|sugBubb|sugCirc|numChildren
+1|2775618|33.11|contig|no|no|yes|10913
+3|211340|23.57|contig|no|no|no|592
+4|46711|10.61|contig|no|no|no|72
+6|13390|3.42|contig|no|no|no|7
+7|40016|25.48|contig|no|no|yes|126
+8|15608|8.41|contig|no|no|yes|21
+9|17106|4.27|contig|no|no|yes|9
+10|27295|6.81|contig|no|no|no|32
+13|9287|3.05|contig|no|no|no|8
+15|10431|2.56|unassm|no|no|no|4
+17|9787|2.21|contig|no|yes|no|4
+45|7856|1.00|unassm|no|no|no|1
+46|1883|1.00|unassm|no|no|no|1
+47|4240|1.00|unassm|no|no|no|1
+
+  
   
 
 
