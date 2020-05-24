@@ -5,7 +5,7 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 
 * code in file: ['2_DNA_Canu_PacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/2_DNA_Canu_PacBio.sh)  
   
-**Questions: ** 
+**Questions:** 
 1. What information can you get from the plots and reports given by the assembler (if you get any)?  
    * Most informative is '<prefix>.report' because it contains most of the analysis:   
       * the histogram of read lengths  
@@ -96,5 +96,5 @@ cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|"
 One advantage of the long read technology is that it decreases substantially the difficulties related to the order in which the reads have to be assembled in. However, these reads are more prone to errors compared to short reads. In order to improve the assembly, we can polish the assembly by first mapping the short Illumina reads to the assembly using **BWA-MEM** and then correcting the errors with **Pilon**.
 
 ### Mapping of Illumina short reads to the assembly  
-* 
+   * code in file: ['4_DNA_BWA_on_CanuPacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/4_DNA_BWA_on_CanuPacBio.sh)
 ***
