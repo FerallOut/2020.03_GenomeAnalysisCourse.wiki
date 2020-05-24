@@ -4,38 +4,55 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 
 * code in file: ['2_DNA_Canu_PacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/2_DNA_Canu_PacBio.sh)  
   
-* you get the following files:   
-  * <prefix>.report - most of the analysis   
+Questions:  
+- What information can you get from the plots and reports given by the assembler (if you get any)?  
+  * Most informative is '<prefix>.report' because it contains most of the analysis:   
       * the histogram of read lengths  
       * the histogram of k-mers in the raw and corrected reads  
       * the summary of corrected data   
       * summary of overlaps  
       * the summary of contig lengths.  
-
-  * <prefix>.contigs.fasta - all reads which could be assembled and is the primary assembly, including both unique and repetitive elements.  
-  * <prefix>.unitigs.fasta - Contigs, split at alternate paths in the graph  
-  * <prefix>.unassembled.fasta - Reads and low-coverage contigs which could not be incorporated into the primary assembly   
-
-* results for default parameters:  
+  * In this case I got the following results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
-  * 'correction/layout' columns: around 79% of the reads had at least 1 overlap.  
-  * 'evidence' column: a total of 154.1x of raw bases are candidates for correction, which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).
-  * 'rescued' columns: data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
-  * 'uncorrected' columns, we get data regarding reads too short to be corrected.  
+      * 'correction/layout' columns: around 79% of the reads had at least 1 overlap.  
+      * 'evidence' column: a total of 154.1x of raw bases are candidates for correction, which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).
+      * 'rescued' columns: data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
+      * 'uncorrected' columns, we get data regarding reads too short to be corrected. 
+  
+  * The sequences are saved in various fasta files, depending on what canu did with them:
+      * <prefix>.contigs.fasta - all reads which could be assembled and is the primary assembly, including both unique and repetitive elements.  
+      * <prefix>.unitigs.fasta - contigs, split at alternate paths in the graph  
+      * <prefix>.unassembled.fasta - reads and low-coverage contigs which could not be incorporated into the primary assembly   
+  
+- What intermediate steps generate informative output about the assembly?  
+   Canu operates in 3 stages: correction, trimming and assembly. The results from each of the stages can be analysed and see what happened given the parameters. This helps if the final results are not what you expected because you can pinpoint at which level you can improve the parameters.  
+  
+- How many contigs do you expect? How many do you obtain?  
+    * Canu found 9 contigs, which is a better result than the 15 contigs found by the paper.   
+  
+- What is the difference between a ‘contig’ and a ‘unitig’?
+  * a 'contig' is made by a multiple sequence alignment of reads. The consensus can have short gaps. They can be seen as a contiguous join of unitigs. Contigs can contain zones with short gaps (e.g. from inserts in some of the reads) and zones where consensus has not been reached.  
+  * a 'unitig' can be defined as a 'high-confidence contig'. They end where the data consensus is lost, where there is more than one possible assembly.  
+  
+- What is the difference between a ‘contig’ and a ‘scaffold’?
+  * a 'scaffold' is set of contigs in a layout that are connected together by mate pairs. A scaffold defines the order and orientation (DNA strand) for each component contig.  
+  
+- What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?  
+  * A 'k-mer' is a contiguous sequence of k bases. The reads are split into k-mers to be used in a De Bruijn graph. 
+  * The smaller the k-mer seed, the more likely it is to make 'k-1' overlaps to create vertexes in a De Bruijn graph and it also decreases the amount of space required to store DNA sequence. On the other hand, smaller k-mers can make the reconstruction of the sequence more difficult and slower because it increases path ambiguity. By chunking down the DNA, information is lost because longer pieces of DNA are more likely to be unique and thus help reconstruct the DNA better.
+  * On the other hand, a bigger k-mer increase the amount of memory needed to store the DNA sequence but it decreases the speed of the process because there is less ambiguity. But since finding a 'k-1' overlap is decreased, you can have more disjoints in the reads, which might mean more smaller contigs. However it is a better approach in areas with repeats.  
+  
+- Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
+- How different do different assemblers perform for the same data?
+- Can you see any other letter appart from AGTC in your assembly? If so, what are those?
+
+
+
+
+ 
   
 ![The histograms from Canu PacBio](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default_histo.png)  
   * for each columns we get statistics, such as N50.  
-  * Canu found 9 contigs, which is a better result than the 15 contigs found by the paper.  
+  
 
-o think about:
-- What information can you get from the plots and reports given by the assembler (if you get any)?
-- What intermediate steps generate informative output about the assembly?
-- How many contigs do you expect? How many do you obtain?
-- What is the difference between a ‘contig’ and a ‘unitig’?
-- What is the difference between a ‘contig’ and a ‘scaffold’?
-- What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
-- Some assemblers can include a read-correction step before doing the assembly.
-What is this step doing?
-- How different do different assemblers perform for the same data?
-- Can you see any other letter appart from AGTC in your assembly? If so, what are
-those?
+
