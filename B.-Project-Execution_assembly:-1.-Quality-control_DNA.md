@@ -16,13 +16,16 @@ The software I use, **FastQC** has a variety of graphical depictions of read qua
   
 To **check if the reads are single or paired end**, you can look at the number of files with reads and at the reads within the files:
   * If the reads are paired end, then you would have 2 de-interleaved files, one for each pair (e.g. R1.fastq and R2.fastq). 
-  * Else, if you have just one file, parse through the data to make sure all the IDs are unique. If they are not unique, you have paired ends in an interleaved file.   
-`module load bioinfo-tools`   
-`module load samtools`  
-`zcat E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head` # check the first few lines to get a sense of the IDs  
-   * in my case, the first ID is: '@FCC171FACXX'  
-   * so I use the next line to check if it is unique:  
-`zgrep @FCC171FACXX E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head -100000  | sort | uniq -c | sort -rgk 1,1 | head`  
+  * Else, if you have just one file, parse through the data to make sure all the IDs are unique. If they are not unique, you have paired ends in an interleaved file. Check the first few lines to get a sense of the IDs:    
+```
+module load bioinfo-tools   
+module load samtools  
+zcat E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head   
+```   
+   * in my case, the first ID is: '@FCC171FACXX', so I use the next line to check if it is unique:  
+```
+zgrep @FCC171FACXX E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head -100000  | sort | uniq -c | sort -rgk 1,1 | head  
+```  
    * the results show that my IDs are unique in each file, therefore _I have paired end reads separated in 2 files_.  
   * When checking the number of reads in each of my files I see that I have 1666667 reads in each of them:  
 ```
