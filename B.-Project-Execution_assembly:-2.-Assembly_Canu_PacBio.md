@@ -1,16 +1,6 @@
-## Genome assembly with Canu on PacBio long reads  
+## Genome assembly with Canu on PacBio long reads and assembly evaluation  
   
-Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for Nanopore or PacBio long-read reads. It operates in three phases:   
-  * correction - to improve the accuracy of bases in reads   
-  * trimming - removes adapters and low quality reads   
-  * assembly - orders the reads into contigs, generate consensus sequences and create graphs of alternate paths  
-(It is possible to separately run one of the tasks by using the -correct, -trim or -assemble options. These options can be useful if you want to correct reads once and try many different assemblies.)  
-  
-
-* Input: FASTA or FASTQ, uncompressed or compressed with gzip (.gz), bzip2 (.bz2) or xz (.xz)  
-* Canu needs to know the approximate genome size (so it can determine coverage in the input reads) and the technology used to generate the reads.   
-* For eukaryotic genomes, coverage more than 20x is enough to outperform current hybrid methods, however, between 30x and 60x coverage is the recommended minimum.   
-
+Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for Nanopore or PacBio long-read reads.  
 
 * basic command:  
 ```canu [-correct | -trim | -assemble | -trim-assemble] \  
@@ -21,7 +11,6 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
    [other-options] \  
    [-pacbio-raw | -pacbio-corrected | -nanopore-raw | -nanopore-corrected] *fastq  
 ```  
-  
 
 * code in file: '2_DNA_Canu_PacBio.sh'  
   
@@ -41,18 +30,13 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 * results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
 * 'correction/layout' columns: around 79% of the reads had at least 1 overlap.  
-* 'evidence' column: a total of 154.1x of raw bases are candidates for correction, which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).  
+* 'evidence' column: a total of 154.1x of raw bases are candidates for correction, which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).
 * 'rescued' columns: data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
 * 'uncorrected' columns, we get data regarding reads too short to be corrected.  
   
 ![The histograms from Canu PacBio](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default_histo.png)  
 * for each columns we get statistics, such as N50.  
 * found 9 contigs  
-
-Notes:
-- Paper III: The software may detect that the quality of the PacBio reads
-is not as high as it would be optimal, and stop the assembly. To avoid
-that, you can use the option ‘ ​ stopOnReadQuality=false​ ’.
 
 o think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
