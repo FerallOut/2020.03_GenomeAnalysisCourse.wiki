@@ -2,17 +2,7 @@
   
 Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for Nanopore or PacBio long-read reads.  
 
-* basic command:  
-```canu [-correct | -trim | -assemble | -trim-assemble] \  
-  [-s <assembly-specifications-file>] \  
-   -p <assembly-prefix> \  
-   -d <assembly-directory> \  
-   genomeSize=<number>[g|m|k] \  
-   [other-options] \  
-   [-pacbio-raw | -pacbio-corrected | -nanopore-raw | -nanopore-corrected] *fastq  
-```  
-
-* code in file: '2_DNA_Canu_PacBio.sh'  
+* code in file: ['2_DNA_Canu_PacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/2_DNA_Canu_PacBio.sh)  
   
 * you get the following files:   
   * <prefix>.report - most of the analysis   
@@ -22,7 +12,6 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
       * summary of overlaps  
       * the summary of contig lengths.  
 
-  * <prefix>.contigs.fasta - assembled sequence where contigs are the primary output  
   * <prefix>.contigs.fasta - all reads which could be assembled and is the primary assembly, including both unique and repetitive elements.  
   * <prefix>.unitigs.fasta - Contigs, split at alternate paths in the graph  
   * <prefix>.unassembled.fasta - Reads and low-coverage contigs which could not be incorporated into the primary assembly   
