@@ -31,16 +31,16 @@ Questions:
     * Canu found 9 contigs, which is a better result than the 15 contigs found by the paper.   
   
 4. What is the difference between a ‘contig’ and a ‘unitig’?  
-  * a 'contig' is made by a multiple sequence alignment of reads. The consensus can have short gaps. They can be seen as a contiguous join of unitigs. Contigs can contain zones with short gaps (e.g. from inserts in some of the reads) and zones where consensus has not been reached.  
-  * a 'unitig' can be defined as a 'high-confidence contig'. They end where the data consensus is lost, where there is more than one possible assembly.  
+   * a 'contig' is made by a multiple sequence alignment of reads. The consensus can have short gaps. They can be seen as a contiguous join of unitigs. Contigs can contain zones with short gaps (e.g. from inserts in some of the reads) and zones where consensus has not been reached.  
+   * a 'unitig' can be defined as a 'high-confidence contig'. They end where the data consensus is lost, where there is more than one possible assembly.  
   
 5. What is the difference between a ‘contig’ and a ‘scaffold’?  
-  * a 'scaffold' is set of contigs in a layout that are connected together by mate pairs. A scaffold defines the order and orientation (DNA strand) for each component contig.  
+   * a 'scaffold' is set of contigs in a layout that are connected together by mate pairs. A scaffold defines the order and orientation (DNA strand) for each component contig.  
    
 6. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?  
-  * A 'k-mer' is a contiguous sequence of k bases. The reads are split into k-mers to be used in a De Bruijn graph. 
-  * The smaller the k-mer seed, the more likely it is to make 'k-1' overlaps to create vertexes in a De Bruijn graph and it also decreases the amount of space required to store DNA sequence. On the other hand, smaller k-mers can make the reconstruction of the sequence more difficult and slower because it increases path ambiguity. By chunking down the DNA, information is lost because longer pieces of DNA are more likely to be unique and thus help reconstruct the DNA better.  
-  * On the other hand, a bigger k-mer increase the amount of memory needed to store the DNA sequence but it decreases the speed of the process because there is less ambiguity. But since finding a 'k-1' overlap is decreased, you can have more disjoints in the reads, which might mean more smaller contigs. However it is a better approach in areas with repeats.  
+   * A 'k-mer' is a contiguous sequence of k bases. The reads are split into k-mers to be used in a De Bruijn graph. 
+   * The smaller the k-mer seed, the more likely it is to make 'k-1' overlaps to create vertexes in a De Bruijn graph and it also decreases the amount of space required to store DNA sequence. On the other hand, smaller k-mers can make the reconstruction of the sequence more difficult and slower because it increases path ambiguity. By chunking down the DNA, information is lost because longer pieces of DNA are more likely to be unique and thus help reconstruct the DNA better.  
+   * On the other hand, a bigger k-mer increase the amount of memory needed to store the DNA sequence but it decreases the speed of the process because there is less ambiguity. But since finding a 'k-1' overlap is decreased, you can have more disjoints in the reads, which might mean more smaller contigs. However it is a better approach in areas with repeats.  
   
 7. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?  
 8. How different do different assemblers perform for the same data?  
