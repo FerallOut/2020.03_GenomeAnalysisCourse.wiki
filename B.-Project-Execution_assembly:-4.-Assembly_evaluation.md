@@ -10,8 +10,16 @@ For this purpose, I will use 2 methods to assess the quality of my assemblies: *
   *After sorting the contigs by size, the size of the contig that spans the 50% portion of the genome is N50. In the case of N90, is the contig that spans the 90% portion of the genome. The large the size, the better. Each of the statistics can tell a specific thing about the assembly they are describing, so each is usefull in different situations. But in general, I think N50 is the most informative about genome quality.  
   
 2. How does your assembly compare with the reference assembly? What can have caused the differences?   
-  
-  
+|Category  |Reference|Canu_PacBio vs ref| Spades_Nano_Ill vs ref| Canu_PacBio vs Spades_Nano_Ill|
+  |---|---|---|---|---|
+|# contigs|-|10|10|  |
+|Largest contig|-|2,775,618|2,775,725||  
+|Total length|3,052,572|3,166,158|3,166,347||  
+|CG %|37.87|37.73|37.73|  
+|N50|-|2,775,618|2,775,725|  
+|Genome fraction %|-|87.353|87.353|
+
+
 3. Why do you think your assembly is better/worse than the public one?
 4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected?
 6. Does that mean your assembly is bad? Why?
