@@ -45,11 +45,16 @@ Questions:
    * Choosing a bigger k-mer increase the amount of memory needed to store the DNA sequence but it decreases the speed of the process because there is less ambiguity. But since finding a 'k-1' overlap is decreased, you can have more disjoints in the reads, which might mean more smaller contigs. However it is a better approach in areas with repeats.  
   
 7. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?  
-   * The read correction task will replace the original noisy read sequences with consensus sequences computed from overlapping reads.  
+   * The read correction task will replace the original noisy read sequences with consensus sequences computed from overlapping reads. Meaning that Canu builds overlaps between reads. The created consensus is used to correct the reads.   
   
 8. How different do different assemblers perform for the same data?  
-9. Can you see any other letter appart from AGTC in your assembly? If so, what are those?  
+   * I will answer this question after running SPAdes in the next part of the project execution.  
 
+9. Can you see any other letter appart from AGTC in your assembly? If so, what are those?  
+   * using the next line of code, I found no other letter appart from the 4 that symbolize the 4 nucleotides:  
+```
+   cat canu_pacbio.contigs.fasta | grep -i '[^ATCG]
+   ```
 
   * going back to the results I got from Canu, the histograms show a nice unimodal distribution of the reads.    
 ![The histograms from Canu PacBio](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default_histo.png)  
