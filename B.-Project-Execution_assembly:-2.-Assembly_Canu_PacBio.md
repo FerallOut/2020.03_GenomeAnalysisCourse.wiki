@@ -7,7 +7,7 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 * you get the following files:   
   * <prefix>.report - most of the analysis   
       * the histogram of read lengths  
-      * the histogram of k-mers in the raw and corrected reads  > to estimate heterozygosity, esp. if more than 1 peak present  
+      * the histogram of k-mers in the raw and corrected reads  
       * the summary of corrected data   
       * summary of overlaps  
       * the summary of contig lengths.  
