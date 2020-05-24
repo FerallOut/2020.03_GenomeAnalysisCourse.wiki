@@ -63,15 +63,15 @@ cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|"
 |---|---|---|---|---|---|---|---|---|
 |1|2775618|33.11|contig|no|no|yes|10913||
 |3|211340|23.57|contig|no|no|no|592||
-|4|46711|10.61|contig|no|no|no|72|plasmid 5|
-|6|13390|3.42|contig|no|no|no|7|plasmid 1|
-|7|40016|25.48|contig|no|no|yes|126|plasmid 2|
-|8|15608|8.41|contig|no|no|yes|21|plasmid 3|
-|9|17106|4.27|contig|no|no|yes|9|plasmid 4|
-|10|27295|6.81|contig|no|no|no|32|plasmid 6|
-|13|9287|3.05|contig|no|no|no|8|plasmid 6|  
+|4|46711|10.61|contig|no|no|no|72|plasm. 5|
+|6|13390|3.42|contig|no|no|no|7|plasm. 1|
+|7|40016|25.48|contig|no|no|yes|126|plasm. 2|
+|8|15608|8.41|contig|no|no|yes|21|plasm. 3|
+|9|17106|4.27|contig|no|no|yes|9|plasm. 4|
+|10|27295|6.81|contig|no|no|no|32|plasm. 6|
+|13|9287|3.05|contig|no|no|no|8|plasm. 6|  
 
-** Blasted contigs 4 to 13 and the hit was a perfect match to _E. faecium_, strain E745
+** Blasted contigs 4 to 13 and the hit was a perfect match to various plasmids of _E. faecium_, strain E745
 
    * from the table it looks as if only 3 other contigs can be circularized, while the paper found 5 circularized. 
   
