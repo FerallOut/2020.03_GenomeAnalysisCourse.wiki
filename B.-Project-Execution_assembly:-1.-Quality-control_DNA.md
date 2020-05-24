@@ -24,9 +24,11 @@ To **check if the reads are single or paired end**, you can look at the number o
    * so I use the next line to check if it is unique:  
 `zgrep @FCC171FACXX E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head -100000  | sort | uniq -c | sort -rgk 1,1 | head`  
    * the results show that my IDs are unique in each file, therefore _I have paired end reads separated in 2 files_.  
-  * also, check the number of reads in both my files:  
-```zcat E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | grep @ | wc -l  
-zcat E745-1.L500_SZAXPI015146-56_2_clean.fq.gz | grep @ | wc -l```   # each file has 1666667 reads
+  * When checking the number of reads in each of my files I see that I have 1666667 reads in each of them:  
+```
+zcat E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | grep @ | wc -l  
+zcat E745-1.L500_SZAXPI015146-56_2_clean.fq.gz | grep @ | wc -l
+```
   
 What is the accepted minimal quality for a read? It varies on the overall quality of the sequencing and the amount of data you have. For the various modules, there are different pass/fail parameters. For example, per base quality raises an error if the median value is < 25.  
   
