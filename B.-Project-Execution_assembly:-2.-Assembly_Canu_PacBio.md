@@ -56,7 +56,8 @@ Questions:
   
   * I know that I obtained 9 contigs and that one is close to the size of the bacterial chromosome (2.77 Mbp). To get more information about it, I can look in the 'canu_pacbio.contigs.layout.tigInfo' file.  
 ```
-cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|" #used '|' to facilitate making a Markdown table  
+cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|" 
+# used '|' to facilitate making a Markdown table  
 ```  
 |#tigID|tigLen|coverage|tigClass|sugRept|sugBubb|sugCirc|numChildren|
 |---|---|---|---|---|---|---|---|
@@ -71,7 +72,7 @@ cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|" #used '|' to facilitate ma
 |13|9287|3.05|contig|no|no|no|8|
 |15|10431|2.56|unassm|no|no|no|4|
 |17|9787|2.21|contig|no|yes|no|4|
-
+   * from the table it looks as if only 3 other contigs can be circularized, while the paper found 5 circularized. 
   
   
 
