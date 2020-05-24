@@ -1,12 +1,16 @@
-### Quast   
+## Assembly evaluation
 
-  * Is a program to evaluate the result of the genome assembly. You can either use it to compare your assembly to a reference genome, or to compare 2 assemblies resulted from the same data set. 
+For this purpose, I will use 2 methods to assess the quality of my assemblies: **Quast** and **Mummerplot**. To evaluate my results, I will do a series of tests. I will compare:  
+   * the final Canu assembly with the reference genome.
+   * the SPAdes assembly with the reference genome.
+   * the final Canu assembly with the SPAdes assembly.
 
 **Questions:**
 1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)  
   *After sorting the contigs by size, the size of the contig that spans the 50% portion of the genome is N50. In the case of N90, is the contig that spans the 90% portion of the genome. The large the size, the better. Each of the statistics can tell a specific thing about the assembly they are describing, so each is usefull in different situations. But in general, I think N50 is the most informative about genome quality.  
   
-2. How does your assembly compare with the reference assembly? What can have caused the differences?
+2. How does your assembly compare with the reference assembly? What can have caused the differences?  
+  
 3. Why do you think your assembly is better/worse than the public one?
 4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected?
 6. Does that mean your assembly is bad? Why?
