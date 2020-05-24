@@ -75,17 +75,17 @@ cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|"
 
    * from the table it looks as if only 3 other contigs can be circularized, while the paper found 5 circularized. If 
   
-|Plasmid name	|Size (bp) - from paper| My contigs|Size (bp)|
-|---|---|---|---|
-|Chromosome	|2,765,010|tig 1|2,775,618|
-|pE745-1	|223,688|tig 3|211,340|
-|||tig 6|13,390|
-|pE745-2	|32,423|tig 7|40,016|
-|pE745-3	|9,310|tig 8| 15,608|
-|pE745-4	|17,254|tig 9| 17,106|
-|pE745-5	|55,167|tig 4| 46,711|
-|pE745-6	|65,558|tig 10|27,295|
-|||tig 13|9,287|
+|Plasmid name	|Size (bp) - from paper| My contigs|Size (bp)|Circularized?|
+|---|---|---|---|---|
+|Chromosome	|2,765,010|tig 1|2,775,618|yes|
+|pE745-1	|223,688|tig 3|211,340|no|
+|||tig 6|13,390|no|
+|pE745-2	|32,423|tig 7|40,016|yes|
+|pE745-3	|9,310|tig 8| 15,608|yes|
+|pE745-4	|17,254|tig 9| 17,106|yes|
+|pE745-5	|55,167|tig 4| 46,711|no|
+|pE745-6	|65,558|tig 10|27,295|no|
+|||tig 13|9,287|no|
  
 
 
