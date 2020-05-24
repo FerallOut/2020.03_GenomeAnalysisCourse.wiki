@@ -35,7 +35,7 @@ When comparing the results from the assembly obtained from Canu with PacBio sequ
     - *No. of contigs*: The total number of contigs in the assembly.
     - *Largest contig*: The length of the largest contig in the assembly.
     - *Total length*: The total number of bases in the assembly.
-    - *Nx (where* ![An external file that holds a picture, illustration, etc. Object name is btt086i1.jpg](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624806/bin/btt086i1.jpg)*)*: The largest contig length, *L*, such that using contigs of length ![An external file that holds a picture, illustration, etc. Object name is btt086i2.jpg](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624806/bin/btt086i2.jpg) accounts for at least *x*% of the bases of the assembly.
+    - *Nx (where* [An external file that holds a picture, illustration, etc. Object name is btt086i1.jpg](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624806/bin/btt086i1.jpg)*)*: The largest contig length, *L*, such that using contigs of length [An external file that holds a picture, illustration, etc. Object name is btt086i2.jpg](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624806/bin/btt086i2.jpg) accounts for at least *x*% of the bases of the assembly.
     - *NGx, Genome Nx*: The contig length such that using equal or longer length contigs produces *x*% of the length of the reference genome, rather than *x*% of the assembly length.
 
     2.1.2 Misassemblies and structural variations 
