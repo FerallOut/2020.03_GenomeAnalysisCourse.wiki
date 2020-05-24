@@ -1,10 +1,11 @@
 ## Assembly evaluation
 
 For this purpose, I will use 2 methods to assess the quality of my assemblies: **Quast** and **Mummerplot**. To evaluate my results, I will do a series of tests. I will compare:  
-   * the final Canu assembly with the reference genome.
-   * the SPAdes assembly with the reference genome.
-   * the final Canu assembly with the SPAdes assembly.
-
+   * the final Canu assembly with the reference genome.  
+   * the SPAdes assembly with the reference genome.  
+  
+I used NCBI Genome to find a reference genome for _Enterococcus faecium_: https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch. The statistics and graphs are in 'report.txt' and 'report.pdf'.  
+  
 **Questions:**
 1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)  
   *After sorting the contigs by size, the size of the contig that spans the 50% portion of the genome is N50. In the case of N90, is the contig that spans the 90% portion of the genome. The large the size, the better. Each of the statistics can tell a specific thing about the assembly they are describing, so each is usefull in different situations. But in general, I think N50 is the most informative about genome quality.  
@@ -22,27 +23,14 @@ For this purpose, I will use 2 methods to assess the quality of my assemblies: *
 |Genome fraction %|-|87.353|87.131|  
   
 When comparing the results from the assembly obtained from Canu with PacBio sequences with the one from SPAdes with Nanopore and Illumina sequences, I can see that Canu produced less contigs, had the larger N50. So Canu in this case performed better. If I compare the overall results from these assemblers with the reference genome, I can see that the GC content is pretty similar, but my assemblies are longer than the reference genome.  
+  
 ![Quast results DNA](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/3_6_quast.png)
 
-3. Why do you think your assembly is better/worse than the public one?
-4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected?
+3. Why do you think your assembly is better/worse than the public one?  
+
 6. Does that mean your assembly is bad? Why?
 
 
-
-
-In this case I will run Quast to compare my assembly with a reference genome. I used NCBI Genome to find a reference genome for _Enterococcus faecium_: https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch. 
-
-
-  * ran Quast with a reference genome:
-
-  * 'report.txt' and 'report.pdf' have the stats we need
-
-  * https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624806/ 
-
-    2.1.1 Contig sizes
-
-    The following metrics (except for NGx) can be evaluated with or without a  reference genome. We also provide filtered versions of them, restricted  to contigs of length above a specified minimum size, to exclude short  contigs that may not be of much use.
 
     - *No. of contigs*: The total number of contigs in the assembly.
     - *Largest contig*: The length of the largest contig in the assembly.
