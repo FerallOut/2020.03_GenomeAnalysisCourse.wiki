@@ -59,19 +59,17 @@ Questions:
 cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|" 
 # used '|' to facilitate making a Markdown table  
 ```  
-|#tigID|tigLen|coverage|tigClass|sugRept|sugBubb|sugCirc|numChildren|
-|---|---|---|---|---|---|---|---|
-|1|2775618|33.11|contig|no|no|yes|10913|
-|3|211340|23.57|contig|no|no|no|592|
-|4|46711|10.61|contig|no|no|no|72|
-|6|13390|3.42|contig|no|no|no|7|
-|7|40016|25.48|contig|no|no|yes|126|
-|8|15608|8.41|contig|no|no|yes|21|
-|9|17106|4.27|contig|no|no|yes|9|
-|10|27295|6.81|contig|no|no|no|32|
-|13|9287|3.05|contig|no|no|no|8|
-|15|10431|2.56|unassm|no|no|no|4|
-|17|9787|2.21|contig|no|yes|no|4|
+|#tigID|tigLen|coverage|tigClass|sugRept|sugBubb|sugCirc|numChildren|Blasted|
+|---|---|---|---|---|---|---|---|---|
+|1|2775618|33.11|contig|no|no|yes|10913||
+|3|211340|23.57|contig|no|no|no|592||
+|4|46711|10.61|contig|no|no|no|72|E. faecium E745, pl5|
+|6|13390|3.42|contig|no|no|no|7|E. faecium E745, pl1|
+|7|40016|25.48|contig|no|no|yes|126|E. faecium E745, pl2|
+|8|15608|8.41|contig|no|no|yes|21|E. faecium E745, pl3|
+|9|17106|4.27|contig|no|no|yes|9|E. faecium E745, pl4|
+|10|27295|6.81|contig|no|no|no|32|E. faecium E745, pl6|
+|13|9287|3.05|contig|no|no|no|8|E. faecium E745, pl6|
    * from the table it looks as if only 3 other contigs can be circularized, while the paper found 5 circularized. 
   
   
