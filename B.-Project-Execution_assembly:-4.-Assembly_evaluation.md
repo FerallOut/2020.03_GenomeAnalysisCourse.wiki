@@ -27,8 +27,8 @@ When comparing the results from the assembly obtained from Canu with PacBio sequ
 ![Quast results DNA](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/3_6_quast.png)
 
 3. Why do you think your assembly is better/worse than the public one?  
-From the numbers alone, I can't say for sure that my assembly is worse than the public one and by how much. However if I look at the misassemblies table and plot above, I have some structural variation: relocations and translocations. So I think that my assembly is worse that the public one.  
-If I also take in consideration the **Mummerplot**, I can clearly see the differences: the inversions are the smaller segments that are perpendicular to the main chromosomal assembly that matches. If I look at the Mummerplot that compares the 2 assemblies together (Canu_PacBio vs SPAdes_Nanopore_Illumina), you can see that the assemblies I have generated are in accordance with each other. So this is not a fault from one of the softwares.  
+From the numbers alone, I can't say for sure that my assembly is worse than the public one and by how much. However if I look at the misassemblies table and plot above, I have some structural variation: relocations and translocations. So I think that my assembly is worse that the public one.     
+  If I also take in consideration the **Mummerplot**, I can clearly see the differences: the inversions are the smaller segments that are perpendicular to the main chromosomal assembly that matches. If I look at the Mummerplot that compares the 2 assemblies together (Canu_PacBio vs SPAdes_Nanopore_Illumina), you can see that the assemblies I have generated are in accordance with each other. So this is not a fault from one of the softwares.  
   
 ![Mummerplot of chromosome](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/3_6_mummer_b.png)
   
