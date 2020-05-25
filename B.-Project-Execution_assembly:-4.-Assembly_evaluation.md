@@ -4,7 +4,7 @@ For this purpose, I will use 2 methods to assess the quality of my assemblies: *
    * the final Canu assembly with the reference genome.  
    * the SPAdes assembly with the reference genome.  
   
-I used NCBI Genome to find a reference genome for [_Enterococcus faecium_](https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch). The statistics and graphs are in 'report.txt' and 'report.pdf'.  
+I used NCBI Genome to find a reference genome for [_Enterococcus faecium DO_](https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch). The statistics and graphs are in 'report.txt' and 'report.pdf'.  
   
 **Questions:**
 1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)  
