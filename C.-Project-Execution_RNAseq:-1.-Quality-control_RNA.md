@@ -1,6 +1,6 @@
 ## 1. Quality control with **FastQC**:  
 
-The same concepts discussed for DNA QC apply here as well. 
+The same concepts discussed for [DNA QC](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/wiki/B.-Project-Execution_assembly%3A-1.-Quality-control_DNA) apply here as well. 
   
 To **check if the reads are single or paired end**, you can look at the number of files with reads and at the reads within the files:
   * If the reads are paired end, then you would have 2 de-interleaved files, one for each pair (e.g. R1.fastq and R2.fastq). 
