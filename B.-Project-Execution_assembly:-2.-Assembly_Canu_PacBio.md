@@ -65,17 +65,17 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|" 
 # used '|' to facilitate making a Markdown table  
 ```  
-|#tigID|tigLen|coverage|tigClass|sugRept|sugBubb|sugCirc|numChildren|Blasted|
+|Blasted|#tigID|tigLen|coverage|tigClass|sugRept|sugBubb|sugCirc|numChildren|
 |---|---|---|---|---|---|---|---|---|
-|1|2775618|33.11|contig|no|no|yes|10913||
-|3|211340|23.57|contig|no|no|no|592||
-|4|46711|10.61|contig|no|no|no|72|plasmid5|
-|6|13390|3.42|contig|no|no|no|7|plasmid1|
-|7|40016|25.48|contig|no|no|yes|126|plasmid2|
-|8|15608|8.41|contig|no|no|yes|21|plasmid3|
-|9|17106|4.27|contig|no|no|yes|9|plasmid4|
-|10|27295|6.81|contig|no|no|no|32|plasmid6|
-|13|9287|3.05|contig|no|no|no|8|plasmid6|  
+|chr|1|2775618|33.11|contig|no|no|yes|10913|
+|?|3|211340|23.57|contig|no|no|no|592|
+|plasmid5|4|46711|10.61|contig|no|no|no|72|
+|plasmid1|6|13390|3.42|contig|no|no|no|7|
+|plasmid2|7|40016|25.48|contig|no|no|yes|126|
+|plasmid3|8|15608|8.41|contig|no|no|yes|21|
+|plasmid4|9|17106|4.27|contig|no|no|yes|9|
+|plasmid6|10|27295|6.81|contig|no|no|no|32|
+|plasmid6|13|9287|3.05|contig|no|no|no|8|  
 
 ** Blasted contigs 4 to 13 and the hit was a perfect match to various plasmids of _E. faecium_, strain E745
 
