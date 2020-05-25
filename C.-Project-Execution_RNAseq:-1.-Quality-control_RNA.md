@@ -1,18 +1,6 @@
 ## 1. Quality control with **FastQC**:  
-Low quality input data can lead to errors or artefacts later in the subsequent analysis steps. Therefore we need to check the quality of the data and if necessary, to remove parts of the reads or ever complete reads, if they are below the threshold we set. Other problems might be the presence of adapters in the reads. Recheck by doing another quality control.  
-  
-The software I use, **FastQC** has a variety of graphical depictions of read quality. It can take in 'BAM', 'SAM' or 'FastQ' files. In my case, I have '.fq' files that are structured like this:  
-   * a sequence identifier with information about the sequencing run and the cluster (starts with **@**)
-      * Instrument ID (FCC171FACXX)  
-      * Flowcell Lane (2)  
-      * tile number within the flowcell lane (1101)  
-      * X-position (2120)
-      * Y-position (2201)
-      * #CTTCCTCC - index number for a multiplexed sample
-      * /1 - shows the member of a pair in a pair-read
-   * sequence
-   * a separator
-   * quality scores of base calling - in encoded as ASCII character; the character varies depending on what Phred quality score was used (e.g. Phred+33)  
+
+The same concepts discussed for DNA QC apply here as well. 
   
 To **check if the reads are single or paired end**, you can look at the number of files with reads and at the reads within the files:
   * If the reads are paired end, then you would have 2 de-interleaved files, one for each pair (e.g. R1.fastq and R2.fastq). 
