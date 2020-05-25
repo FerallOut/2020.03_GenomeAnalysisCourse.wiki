@@ -9,6 +9,8 @@ Prokka saves the results in the following files:
    * .fna - nucleotide FASTA file of the input contig sequences  
    * .faa - protein FASTA file of the translated CDS sequences
   
+EggNOGmapper gives you access to the annotation files online: for [Canu](http://eggnog-mapper.embl.de/job_status?jobname=MM_7vqi76pe) and [SPAdes](http://eggnog-mapper.embl.de/job_status?jobname=MM_1k_46z6w).  
+  
 **Questions:**
 1. What types of features are detected by the software? Which ones are more reliable a priori?
 The features that Prokka finds are:  
@@ -25,7 +27,8 @@ The features that Prokka finds are:
       * repeat patterns  
       * operons  
       * ORI  
-  I think it is easy to find start and stop codons of the CDS since they are only a few, tRNA (because of anti-codon structure), rRNA (a few: 5s, 16s, 23s).   
+  
+I think it is easy to find start and stop codons of the CDS since they are only a few, tRNA (because of anti-codon structure), rRNA (a few: 5s, 16s, 23s).   
   
 2. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?   
 These are the numbers recovered by looking at the Overview file with Artemis (Ctrl+O) or from the output text file.  
@@ -57,7 +60,8 @@ The increased difficulty in annotating eukaryotic genomes comes from the more co
    * an even more basic step would be to start from the **intrinsic features of the amino acid sequence**, and see what kind of folding the new protein might have (_de novo_ structure prediction). Then use the fold to search in **protein folding databases**, etc  
   
 5. How can you evaluate the quality of the obtained functional annotation?  
-
+In a bacteria belonging to a certain family, there are certain genes that they are supposed to have. The quality of the annotation can be verified by checking if the genes specific to the family it belongs to exist in your annotation. Another way is to annotate in the same way a reference genome of the closest bacteria you can find and then compare the number and types of genes they have.  
+  
 6. How comparable are the results obtained from two different structural annotation softwares?  
   
 
