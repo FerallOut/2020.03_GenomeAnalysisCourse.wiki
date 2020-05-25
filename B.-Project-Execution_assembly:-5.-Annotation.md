@@ -10,5 +10,5 @@ For the functional annotation of my assemblies, I will use both **Prokka** (code
 5. How can you evaluate the quality of the obtained functional annotation?
 6. How comparable are the results obtained from two different structural annotation softwares?
 
-
+To visualize the annotation, I used **Artemis ART**.
 
