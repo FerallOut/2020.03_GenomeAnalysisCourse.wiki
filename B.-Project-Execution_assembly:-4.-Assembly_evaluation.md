@@ -4,7 +4,7 @@ For this purpose, I will use 2 methods to assess the quality of my assemblies: *
    * the final Canu assembly with the reference genome.  
    * the SPAdes assembly with the reference genome.  
   
-I used NCBI Genome to find a reference genome for _Enterococcus faecium_: https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch. The statistics and graphs are in 'report.txt' and 'report.pdf'.  
+I used NCBI Genome to find a reference genome for [_Enterococcus faecium_](https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch). The statistics and graphs are in 'report.txt' and 'report.pdf'.  
   
 **Questions:**
 1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)  
@@ -27,7 +27,7 @@ When comparing the results from the assembly obtained from Canu with PacBio sequ
 ![Quast results DNA](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/3_6_quast.png)
 
 3. Why do you think your assembly is better/worse than the public one?  
-I can't say for sure that my assembly is worse than the public one and by how much. The reason I might say it is worse is because of the structural variations observed in the case of my assemblies.  
+From the numbers alone, I can't say for sure that my assembly is worse than the public one and by how much. However if I look at the misassemblies table and plot above, I have some structural variation: relocations and translocations. So I think that my assembly is worse that the public one.  
   
 4. Does that mean your assembly is bad? Why?  
-I can't say that either because the reference genome has been done some time ago with other softwares, older version of the current algorithms. So I can't say if the structural variation I observe in my data is the real thing or an artefact, when compared to that reference.  
+I can't say that either because the reference genome has been done some time ago with other softwares, other versions of the current algorithms. So I can't say if the structural variation I observe in my data is the real thing or an artefact, when compared to that reference.  
