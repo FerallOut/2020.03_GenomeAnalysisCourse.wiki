@@ -12,6 +12,7 @@ Prokka saves the results in the following files:
 1. What types of features are detected by the software? Which ones are more reliable a priori?
 2. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?   
 These are the numbers recovered by looking at the Overview file with Artemis (Ctrl+O) or from the output text file.  
+  
 |Feature|Canu_PacBio|SPAdes_Nano_Illumina|Paper|
 |---|---|---|---|
 |contigs|10|54||
