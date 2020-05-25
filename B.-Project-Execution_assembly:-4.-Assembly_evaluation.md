@@ -28,6 +28,8 @@ When comparing the results from the assembly obtained from Canu with PacBio sequ
 
 3. Why do you think your assembly is better/worse than the public one?  
 From the numbers alone, I can't say for sure that my assembly is worse than the public one and by how much. However if I look at the misassemblies table and plot above, I have some structural variation: relocations and translocations. So I think that my assembly is worse that the public one.  
+If I also take in consideration the **Mummerplot**, I can clearly see the differences:  
+![Mummerplot of chromosome](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/3_6_mummer.png)
   
 4. Does that mean your assembly is bad? Why?  
-I can't say that either because the reference genome has been done some time ago with other softwares, other versions of the current algorithms. So I can't say if the structural variation I observe in my data is the real thing or an artefact, when compared to that reference.  
+I can't say that either because the reference genome has been done some time ago with other softwares, other versions of the current algorithms. So I can't say if the structural variation I observe in my data is the real thing or an artefact, when compared to that reference. But if this was done with the same softwares and compared with the exact result of their assembly, comparatively this is a bad assembly. 
