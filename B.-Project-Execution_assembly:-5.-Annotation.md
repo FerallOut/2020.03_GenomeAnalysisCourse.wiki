@@ -38,7 +38,7 @@ These are the numbers recovered by looking at the Overview file with Artemis (Ct
 |contigs|10|54||
 |bases| 2691129|2668911||
 |tRNA| 70|51||
-|CDS| 3086|3051||
+|CDS| 3086|3051|3095|
 |rRNA| 18|13||
 |tmRNA| 1|1||  
 |'hypothetical genes'|1327|1306||  
@@ -51,12 +51,14 @@ grep 'hypothetical protein' *.faa | wc -l
 ![Artemis_example](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/Artemis_act_Canu.png)   
   
  ![DNAplotter_prokka](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/prokka_dnaplotter_total.png)  
+  
 3. Why is it more difficult to do the functional annotation in eukaryotic genomes?  
 The increased difficulty in annotating eukaryotic genomes comes from the more complex structure of the genome, where there is a much lower number of coding genes proportional to the length of the genome. Also the regulatory elements of the genes can be placed much further away from the CDS but still functional due to the 3D compaction of the DNA strands. On top of that, there are vast areas of DNA with yet unknown function. Also, repetitive sequences need to be masked for the annotation to proceed.  
   
-  
+    
 4. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?  
-'Hypothetical proteins' are protein sequences that have no similarity to known protein sequences. These proteins could be due to the low quality of the assembly, which would also lead to low quality annotation. It could also be that those proteins have not been studied before and so there is no function that could be assigned to them. In order to compensate for the lack of experimental information, one way to tackle this would be to combine information from a variety of sources, such as:  
+'Hypothetical proteins' are protein sequences that have no similarity to known protein sequences. These proteins could be due to the low quality of the assembly, which would also lead to low quality annotation. It could also be that those proteins have not been studied before and so there is no function that could be assigned to them. In order to compensate for the lack of experimental information, one way to tackle this would be to combine information from a variety of sources, such as:   
+  
    * from **protein family databases** you might find distantly related proteins  
    * can check if there are any **protein motifs** in the structure of the hypothetical protein, then assign the functions of those motifs to the protein  
    * an even more basic step would be to start from the **intrinsic features of the amino acid sequence**, and see what kind of folding the new protein might have (_de novo_ structure prediction). Then use the fold to search in **protein folding databases**, etc  
@@ -66,4 +68,3 @@ In a bacteria belonging to a certain family, there are certain genes that they a
   
 6. How comparable are the results obtained from two different structural annotation softwares?  
 The 2 annotation softwares function in different ways. Basically EggNOGmapper doesn't do any _ab initio_ prediction, it just looks up genes and proteins that it has been provided with from a software, for example like Prokka. However, the extra annotations from EggNOGmapper helps you do further analysis of the genes, such as categorizing them. 
-
