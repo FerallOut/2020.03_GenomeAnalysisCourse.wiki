@@ -10,5 +10,5 @@ If choosing BLAST, then first step is to make a BLAST database with local sequen
 I have decided to compare my assemblies with [_E.faecium 745_](https://www.ncbi.nlm.nih.gov/genome/?term=Enterococcus%20faecium[Organism]&cmd=DetailsSearch) and with [_E.faecium VRE_](https://www.ncbi.nlm.nih.gov/genome/871?genome_assembly_id=744820). Here is the code for creating the '.crunch' files for [Canu_PacBio](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/8_DNA_synteny_on_CanuPacBio.sh) synteny with each of the 2 reference genomes I have chosen.    
   In the following synteny plots, red regions represent similar sequences with same orientation, while blue areas regions represent similar sequences but it represents an inversion compared to the reference file.     
   
-![synteny_E475_Canu_VRE](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/synteny_artemis_canu)  
+![synteny_E475_Canu_VRE](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/synteny_E475_canu_VRE.png)  
   
