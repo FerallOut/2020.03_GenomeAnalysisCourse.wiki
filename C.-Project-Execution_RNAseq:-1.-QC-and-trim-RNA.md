@@ -7,16 +7,20 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
 ***  
 
 ### QC for RNA 
-  * The quality control for all the reads, both BHI and serum, are in the file ['9_RNA_fastqc.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/9_RNA_fastqc.sh)   
-  * The quality of the reads in the RNA BHI files:
-  * The quality of the reads in the RNA serum files:
+  * The code for running FastQC on trimmed BHI reads is in ['9_RNA_fastqc_BHI_pre.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/9_RNA_fastqc_BHI_pre.sh). As you can see bellow, there are several issues with these reads: there are **warnings regarding the sequence length** (which varies up to 100 bp) and regarding the fact that **we have overrepresented sequences**, which likely are adaptor sequences. While all have passed quality control for sequence quality scores, the **report fails for per base sequence content** and **sequence duplication levels**, that reaches 22.8%. Meaning we might have a library prep or sequencing bias, with duplicated sequences.
+![Overall QC for trimmed BHI](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/report_RNA_fastQC_trim_BHI.png)
+   * The code for running FastQC on trimmed serum reads is in ['9_RNA_fastqc_serum.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/9_RNA_fastqc_serum.sh). In this case, the **report fails again on per base sequence content**,**sequence duplication levels** and **per sequence GC content**.
+ ![Overall QC for trimmed serum](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/report_RNA_fastQC_serum)
+   * we got a few untrimmed BHI RNA paired reads. To trim them I wrote this code: [9_RNA_trimmomatic_serum.sh](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/9_RNA_trimmomatic_serum.sh). Since I have paired end RNA reads, the basic command needs two input files, and 4 output files: 2 for the 'paired' output where both reads survived the processing, and 2 for corresponding 'unpaired' output where a read survived, but the partner read did not. Also to note that unlike other softwares,Trimmomatic will perform the different filtering steps in the same order as specified on the command line. In this case the order of the settings is important!
 
-
-
+**Questions:**  
+1. How many reads have been discarded after trimming?  
+2. How can this affect your future analyses and results?  
+3. How is the quality of your data after trimming?  
+4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?    
   
-    * the reads have passed all the QC modules without triggering any warning or alert  
-    * for file 1 (E745-1.L500_SZAXPI015146-56_1_clean.fq.gz), **base quality** varies between 28 and 41, showing that the reads have a high quality.  
-    * for file 2 (E745-1.L500_SZAXPI015146-56_2_clean.fq.gz), base quality varies a lot more, the overall base quality being between 2 and 41. In both cases, there is an overall tendency for base quality to drop towards the end of the reads. The plot didn't trigger a warning because the lower quantile is not < 10 nor is the median < 25.  
+
+
   
 **Overall**: 
   - the **per sequence** quality score shows that most reads have a consistent high quality (the distribution is fairly tight in the upper range of the plot). Is is better for the first pair.  
@@ -36,4 +40,3 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
   
 ![Report_Illumina](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/report_inkscape1.png) 
   
-* since the quality of the Illumina reads is very good, **I will not trim the reads at all**.  
