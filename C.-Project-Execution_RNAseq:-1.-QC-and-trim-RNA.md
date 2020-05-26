@@ -13,21 +13,19 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
    * The code for running FastQC on trimmed serum reads is in ['9_RNA_fastqc_serum.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/9_RNA_fastqc_serum.sh). In this case, the **report fails again on per base sequence content**,**sequence duplication levels** and **per sequence GC content**.  
   
  ![Overall QC for trimmed serum](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/report_RNA_fastQC_serum.png)
-   * we got a few untrimmed BHI RNA paired reads. To trim them I wrote this code: [9_RNA_trimmomatic_serum.sh](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/9_RNA_trimmomatic_serum.sh). Since I have paired end RNA reads, the basic command needs two input files, and 4 output files: 2 for the 'paired' output where both reads survived the processing, and 2 for corresponding 'unpaired' output where a read survived, but the partner read did not. Also to note that unlike other softwares,Trimmomatic will perform the different filtering steps in the same order as specified on the command line. In this case the order of the settings is important!
+   * we got a few untrimmed BHI RNA paired reads. To trim them I wrote this code: [9_RNA_trimmomatic_serum.sh](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/9_RNA_trimmomatic_serum.sh). Since I have paired end RNA reads, the basic command needs two input files, and 4 output files: 2 for the 'paired' output where both reads survived the processing, and 2 for corresponding 'unpaired' output where a read survived, but the partner read did not. Trimmomatic will perform the different filtering steps in the same order as specified on the command line. **In this case the order of the settings is important!**
 
 **Questions:**  
 1. How many reads have been discarded after trimming?  
+   * after my trimming no reads were discarded based on quality because all are above 20 which is the minimum I have put in the parameters. My settings are: 'LEADING:20 TRAILING:20 SLIDINGWINDOW:4:15 MINLEN:50'
+
 2. How can this affect your future analyses and results?  
+   * The quality is good so that is not the problem. However the duplications in my dataset will probably map in the wrong place or skew the RNA count.  
+  
 3. How is the quality of your data after trimming?  
-4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?    
-  
+   * the same since it was good from the beginning.  
 
-
-    
-**Full reports:**   
-&emsp; &emsp; [Report_Illumina_file1](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/E745-1.L500_SZAXPI015146-56_1_clean_fastqc.pdf) &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; [Report_Illumina_file2](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/E745-1.L500_SZAXPI015146-56_2_clean_fastqc.pdf)  
-  
-**The main figures:**  
-  
-![Report_Illumina](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/report_inkscape1.png) 
-  
+4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?  
+   * 'leading' - cut bases off the start of a read, if below a threshold quality Q.  
+   * 'trailing' - cut bases off the end of a read, if below a threshold quality Q.  
+   * 'sliding window' is a sliding window trimming approach. It starts scanning at the 5's-end of the read and clips the read once the average quality within the window falls below quality threshold Q.   
