@@ -7,6 +7,7 @@
     * [4. Assembly_evaluation](./B.-Project-Execution_assembly%3A-4.-Assembly_evaluation)
     * [5. Annotation](./B.-Project-Execution_assembly%3A-5.-Annotation)
     * [6. Synteny](./B.-Project-Execution_assembly%3A-6.-Synteny)
+    * [7. PlasmidFinder](./B.-Project-Execution_assembly%3A-7.-PlasmidFinder)
   * [C. Project Execution_RNAseq](./C.-Project-Execution_RNAseq)
     * [1. QC and trim RNA](./C.-Project-Execution_RNAseq%3A-1.-QC-and-trim-RNA)
     * [2. Map_and_count_RNA](./C.-Project-Execution_RNAseq%3A-2.-Map_and_count_RNA)
