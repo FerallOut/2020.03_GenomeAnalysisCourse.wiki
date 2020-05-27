@@ -18,18 +18,20 @@ What is the accepted minimal quality for a read? It varies on the overall qualit
 **Questions:**  
 1. How many reads have been discarded after trimming?  
 I have performed several trims, and depending on the parameters, the amount of sequences discarded naturally varies. For example, for: `LEADING:20 TRAILING:20 SLIDINGWINDOW:4:15 MINLEN:50`:  
-|repeat (sequence)|both surviving (%)|dropped (%)|
-|---|---|---|
-|ERR1797969|51.21|11.45|
-|ERR1797970|55.16|11.46|
-|ERR1797971|50.85|13.77%|  
+  
+|repeat (sequence)|both surviving (%)|dropped (%)|  
+|---|---|---|  
+|ERR1797969|51.21|11.45|  
+|ERR1797970|55.16|11.46|  
+|ERR1797971|50.85|13.77%|   
 
 2. How can this affect your future analyses and results?  
-   * The quality is good so that is not the problem. However the duplications in my dataset will probably map in the wrong place or skew the RNA count.  
+   * The quality is good so that is not the problem. However with so many reads being dropped, this might lead to loss of rare RNA, or depending on how the trimming process was done, might skew the RNA expression profile.  
   
 3. How is the quality of your data after trimming?  
-   * the same since it was good from the beginning.  
-
+   * the quality is the same since it was good from the beginning. The trim only affected the per base sequence content by making it more uniform, the per sequence GC content by bringing it closer to a normal distribution, and decreasing almost completely the adapter content:  
+   
+ ![fastqc before and after trim](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/FastQC_after_trim.png)  
 4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?  
    * 'leading' - cut bases off the start of a read, if below a threshold quality Q.  
    * 'trailing' - cut bases off the end of a read, if below a threshold quality Q.  
