@@ -17,4 +17,5 @@ For the assembly with SPAdes, I got this data: ['PlasmidFinder_Spades.txt'](http
 ![plasmidfinder2](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/PlasmidFinder2_spades.png)  
   
 ![plasmidfinder3](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/PlasmidFinder3_spades.png)
-  
+    
+Basically, PlasmidFinder detected the same plasmids in both assemblies, just that in Canu assembly the plasmids are found as duplicates as well.  
