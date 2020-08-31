@@ -48,9 +48,9 @@ The code is here: ['11_RNA_htseq.sh'](https://github.com/FerallOut/2020.03_Genom
 - What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
   - The distribution per gene across sample differ among different genes.  Some genes have large variance. Most genes are expressed, having counts  greater than 0. The counts indicating expression depend on the the  research objects are rare or common genes.
   - When doing the graphical representation of the reads, we get the following plots:
-  - ![RNA reads distribution](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution of log2-normalized RNA reads data.png)
-  - ![RNA reads distribution](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution of log2-normalized RNA reads data_boxplot.png)
-  - ![RNA reads distribution](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution of log2-normalized RNA reads data.png)
+  - ![RNA reads distribution](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_log2-normalized_RNA_reads_data.png)
+  - ![RNA reads distribution](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_log2-normalized_RNA_reads_data_boxplot.png)
+  - ![RNA reads distribution](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_log2-normalized_RNA_reads_data.png)
 
 ### Post-mapping analyses
 
