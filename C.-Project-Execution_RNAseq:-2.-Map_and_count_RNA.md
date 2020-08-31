@@ -1,15 +1,37 @@
-## 2. RNA mapping and RNA count  
-  
+## 2. RNA mapping and RNA count
+
   For RNA mapping I used BWA-MEM again (['10_RNA_BHI_BWA_on_CanuPacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/10_RNA_BHI_BWA_on_CanuPacBio.sh) and ['10_RNA_serum_BWA_on_CanuPacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/10_RNA_serum_BWA_on_CanuPacBio.sh)), and what was discussed in the DNA mapping is valid here as well. 
-  
+
 **Questions:**  
 
 - What percentage of your reads map back to your contigs? Why do you think that is?
+
+  |      | count_BHI_1      | count_BHI_2     | count_BHI_3      | count_ser_1      | count_ser_2 | count_ser_3      |
+  | ---- | ---------------- | --------------- | ---------------- | ---------------- | ----------- | ---------------- |
+  |      | 99.3513856660866 | 99.386001675059 | 99.3800350817099 | 99.2335759858261 | NA          | 99.2525399877401 |
+
+  * the percentages are close enough for most of the files but in serum_2 none of the reads mapped. The difference can arise from the fact that there might be an error in the file.
+
 - What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
+
+  * Base/read quality, GC content, PCR amplification issues, 3’ and 5’ biases,  base distribution, insert size distribution, coverage distribution.  
+  * Eukaryotic genes are made of introns and exons, also lots of many repetitive regions that might make mapping more difficult compared to mapping for bacteria. 
+
 - What percentage of reads map to genes?  
+
+  - roughly 10% of total reads map to genes
+
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?  
+
+  - The vast majority of reads do not map, can't be assigned to CDS. But there is not a big difference between the 2 experimental conditions.
+
 - What do you interpret from your read coverage differences across the genome?  
+
+  - Read coverage differences across the genome result from differential expression of different genes
+
 - Do you see big differences between replicates?  
+
+  - no big differences between replicates
 
 
 ## Read counting
@@ -22,4 +44,22 @@ cat prokka_canu.gff | head -3186 > prokka_canu_filtered.gff    # to get the usef
 The code is here: ['11_RNA_htseq.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/11_RNA_htseq.sh)
 
 **Questions:**
+
 - What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+  
+  - The distribution per gene across sample differ among different genes.  Some genes have large variance. Most genes are expressed, having counts  greater than 0. The counts indicating expression depend on the the  research objects are rare or common genes.
+  - When doing the graphical representation of the reads, we get the following plots:
+  -  [[/https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution%20of%20RNA%20reads%20data.png|alt=RNA reads distribution]] 
+  
+  - 
+
+### Post-mapping analyses
+
+* What is the structure of a SAM file, and how does it relate to a BAM file?
+  * SAM file has a format consisting of a header and an alignment  section with 11 mandatory fields. BAM file is its binary compressed  version.
+
+* What is the structure of vcf and bcf files?
+  * VCF file has a format contains a header and 8 mandatory columns in body. BCF is its binary version.
+
+* What is the difference between the variant quality, the mapping quality and the fastq quality?
+  * They are calculated in a similar way but based on different error probabilities.

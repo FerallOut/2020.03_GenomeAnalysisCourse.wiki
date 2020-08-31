@@ -5,6 +5,7 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 
 * code in file: ['2_DNA_Canu_PacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/2_DNA_Canu_PacBio.sh)  
   
+
 **Questions:** 
 1. What information can you get from the plots and reports given by the assembler (if you get any)?  
    * Most informative is '<prefix>.report' because it contains most of the analysis:   
@@ -14,14 +15,14 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
       * summary of overlaps  
       * the summary of contig lengths 
       * statistics such as N50.  
- 
+
    * In this case I got the following results for default parameters:  
 ![results_Canu_PacBio_default_parameters](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default.png)  
       * 'correction/layout' columns: around 79% of the reads had at least 1 overlap.  
       * 'evidence' column: a total of 154.1x of raw bases are candidates for correction, which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).
       * 'rescued' columns: data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
       * 'uncorrected' columns, we get data regarding reads too short to be corrected. 
-  
+    
    * The sequences are saved in various fasta files, depending on what canu did with them:
       * <prefix>.contigs.fasta - all reads which could be assembled and is the primary assembly, including both unique and repetitive elements.  
       * <prefix>.unitigs.fasta - contigs, split at alternate paths in the graph  
@@ -51,11 +52,11 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 8. How different do different assemblers perform for the same data?  
    * I will answer this question after running SPAdes in the next part of the project execution.  
 
-9. Can you see any other letter appart from AGTC in your assembly? If so, what are those?  
-   * using the next line of code, I found no other letter appart from the 4 that symbolize the 4 nucleotides:  
+9. Can you see any other letter apart from AGTC in your assembly? If so, what are those?  
+   * using the next line of code, I found no other letter apart from the 4 that symbolize the 4 nucleotides:  
 ```
    cat canu_pacbio.contigs.fasta | grep -i '[^ATCG]
-   ```
+```
 
   * going back to the results I got from Canu, the histograms show a nice unimodal distribution of the reads.    
 ![The histograms from Canu PacBio](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/2_canu_PacBio/2_canu_PacBio_output_default_histo.png)  
@@ -64,7 +65,7 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
 ```
 cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|" 
 # used '|' to facilitate making a Markdown table  
-```  
+```
 |Blasted|#tigID|tigLen|coverage|tigClass|sugRept|sugBubb|sugCirc|numChildren|
 |---|---|---|---|---|---|---|---|---|
 |chr|1|2775618|33.11|contig|no|no|yes|10913|
@@ -75,12 +76,12 @@ cat canu_pacbio.contigs.layout.tigInfo | tr "\\t" "|"
 |plasmid3|8|15608|8.41|contig|no|no|yes|21|
 |plasmid4|9|17106|4.27|contig|no|no|yes|9|
 |plasmid6|10|27295|6.81|contig|no|no|no|32|
-|plasmid6|13|9287|3.05|contig|no|no|no|8|  
+|plasmid6|13|9287|3.05|contig|no|no|no|8|
 
 ** Blasted contigs 4 to 13 and the hit was a perfect match to various plasmids of _E. faecium_, strain E745
 
    * from the table it looks as if only 3 other contigs can be circularized, while the paper found 5 circularized. If 
-  
+
 |Plasmid name	|Size (bp) - from paper| My contigs|Size (bp)|Circularized?|
 |---|---|---|---|---|
 |Chromosome	|2,765,010|tig 1|2,775,618|yes|
@@ -98,7 +99,7 @@ One advantage of the long read technology is that it decreases substantially the
 ### Mapping of Illumina short reads to the assembly  
    * code in file: ['4_DNA_BWA_on_CanuPacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/4_DNA_BWA_on_CanuPacBio.sh)
    * BWA first needs to construct the FM-index for the contigs resulted from Canu on PacBio sequences. Then the alignment algorithms are invoked with sub-command 'mem' for the BWA-MEM algorithm and it works by seeding alignments with maximal exact matches (MEMs) and then extending seeds with the affine-gap Smith-Waterman algorithm (SW).'samtools sort' outputs directly to 'bam' (no need for separate 'sam' to 'bam' conversion).  
-  
+
 ***
 ### Assembly correction with Pilon
    * code in file: ['5_DNA_Pilon_on_CanuPacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/5_DNA_Pilon_on_CanuPacBio.sh)  
