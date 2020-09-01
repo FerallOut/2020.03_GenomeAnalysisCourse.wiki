@@ -1,51 +1,27 @@
 ## 3. Differential analysis:
 
-  * After mapping and counting the reads I found for each gene, the next step is to actually see how the expression of the genes changes between the 2 experimental conditions.
-```
-module load bioinfo-tools   
-module load samtools  
-zcat E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head   
-```
-   * in my case, the first ID is: '@FCC171FACXX', so I use the next line to check if it is unique:  
-```
-zgrep @FCC171FACXX E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | head -100000  | sort | uniq -c | sort -rgk 1,1 | head  
-```
-   * the results show that my IDs are unique in each file, therefore _I have paired end reads separated in 2 files_.  
-  * When checking the number of reads in each of my files I see that I have 1666667 reads in each of them:  
-```
-zcat E745-1.L500_SZAXPI015146-56_1_clean.fq.gz | grep @ | wc -l  
-zcat E745-1.L500_SZAXPI015146-56_2_clean.fq.gz | grep @ | wc -l
-```
+  * After mapping and counting the reads I found for each gene, the next step is to actually see how the expression of the genes changes between the 2 experimental conditions. Using ['DESeq2.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/14_DESeq.R) I have managed to discover which genes have the largest expression variation out of all the ones that were sequenced.
 
-What is the accepted minimal quality for a read? It varies on the overall quality of the sequencing and the amount of data you have. For the various modules, there are different pass/fail parameters. For example, per base quality raises an error if the median value is < 25.  
+  * ![Heatmap for top 50 genes](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/heatmap_50genes.png) 
 
+  * When I 'zoom in' on the 10 most interesting genes, I get genes with a variety of functions:
+
+  * ![Heatmap for top 50 genes](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/heatmap_10genes.png)
+
+      * | Gene symbol    | Name   | Role                                                         |
+        | -------------- | ------ | ------------------------------------------------------------ |
+        | NBCAEPAK_01192 | fabG_1 | Essential gene encoding a type II fatty acid synthase > micolic acid that form the cell wall |
+        | NBCAEPAK_01198 | accA   | Component of the acetyl coenzyme A carboxylase (ACC) complex that is involved in malonyl-CoA biosynthesis, meaning it is part of the lipid metabolism. |
+        | NBCAEPAK_01193 | fabF   | Catalyzes the condensation reaction of fatty acid synthesis and is part of the fatty acid biosynthesis |
+        | NBCAEPAK_01196 | cfiB_1 | Component of the acetyl coenzyme A carboxylase complex and is part of the malonyl-CoA biosynthesis pathway |
+        | NBCAEPAK_01826 | lacC_2 | D-tagatose 6-phosphate degradation pathway                   |
+        | NBCAEPAK_01191 | fabD   | involved in  the pathway fatty acid biosynthesis, part of Lipid metabolism |
+        | NBCAEPAK_01447 | purD   | IMP biosynthesis via de novo pathway, part of Purine metabolism |
+        | NBCAEPAK_01439 | purC   | IMP biosynthesis via de novo pathway, part of Purine metabolism |
+        | NBCAEPAK_01443 | purF   | IMP biosynthesis via de novo pathway, part of Purine metabolism |
+
+  * 
 ***
 
 ### QC for Illumina  
-Since FastQC and Trimmomatic are not suitable for long reads, I will only look at the quality of the Illumina short reads.  
-  * code in file: ['1_DNA_fastqc_Illumina.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/1_DNA_fastqc_Illumina.sh)   
-  * The quality of the reads in the 2 files:  
-    * the reads have passed all the QC modules without triggering any warning or alert  
-    * for file 1 (E745-1.L500_SZAXPI015146-56_1_clean.fq.gz), **base quality** varies between 28 and 41, showing that the reads have a high quality.  
-    * for file 2 (E745-1.L500_SZAXPI015146-56_2_clean.fq.gz), base quality varies a lot more, the overall base quality being between 2 and 41. In both cases, there is an overall tendency for base quality to drop towards the end of the reads. The plot didn't trigger a warning because the lower quantile is not < 10 nor is the median < 25.  
-
-**Overall**: 
-  - the **per sequence** quality score shows that most reads have a consistent high quality (the distribution is fairly tight in the upper range of the plot). Is is better for the first pair.  
-  - the **per tile sequence quality** shows that the quality scores are high and constant across all of the flowcell tile;    
-  - the **per base sequence content** profile shows a uniform representation of each of the four bases with %A = %T and %G = %C, meaning that the library is diverse (no bias);  
-  - normal **per sequence GC content**: normal distribution with the peak of the curve at the mean GC content for the organism sequenced (37% in this case);  
-  - uniform, very low **per base N content**;  
-  - all sequences have a length of 90 bp;   
-  - no **overrepresented sequences**   
-  - **sequence duplication levels** shows that most of the DNA sequences are unique (~83% and ~84% respectively);  
-  - no **adapter sequences** were identified in the reads.    
-    
-
-**Full reports:**   
-&emsp; &emsp; [Report_Illumina_file1](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/E745-1.L500_SZAXPI015146-56_1_clean_fastqc.pdf) &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; [Report_Illumina_file2](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/E745-1.L500_SZAXPI015146-56_2_clean_fastqc.pdf)  
-
-**The main figures:**  
-
-![Report_Illumina](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/1_fastqc_DNA_Illumina/report_inkscape1.png) 
-
-* since the quality of the Illumina reads is very good, **I will not trim the reads at all**.  
+* 
