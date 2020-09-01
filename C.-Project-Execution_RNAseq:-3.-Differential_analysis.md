@@ -23,5 +23,8 @@
   * 
 ***
 
-### QC for Illumina  
+### Conclusions
+
+Just like in the paper, my analysis found that some of the genes that had some of the biggest difference in expression between growth in serum and in rich medium belonged to a gene cluster with a role in purine biosynthesis (*pur D, purC, purF*). 
+
 * 
