@@ -1,6 +1,6 @@
 ## 3. Differential analysis:
 
-  * After mapping and counting the reads I found for each gene, the next step is to actually see how the expression of the genes changes between the 2 experimental conditions. Using ['DESeq2.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/14_DESeq.R) I have managed to discover which genes have the largest expression variation out of all the ones that were sequenced.
+  * After mapping and counting the reads I found for each gene, the next step is to actually see how the expression of the genes changes between the 2 experimental conditions. Using ['DESeq2.sh'][14_DESeq.R](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/14_DESeq.R) I have managed to discover which genes have the largest expression variation out of all the ones that were sequenced.
 
   * ![Heatmap for top 50 genes](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/heatmap_50genes.png) 
 
