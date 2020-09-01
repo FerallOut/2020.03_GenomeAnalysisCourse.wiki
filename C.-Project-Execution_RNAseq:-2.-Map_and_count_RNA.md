@@ -41,7 +41,7 @@ awk 'NR==3188' prokka_canu.gff                                 # to see the line
 head -n 3190 prokka_canu.gff | tail -4                         # to see lines 3187 - 3190
 cat prokka_canu.gff | head -3186 > prokka_canu_filtered.gff    # to get the useful lines and create my new .gff file
 ```
-The code is here: ['11_RNA_htseq.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/11_RNA_htseq.sh)
+The code is here: ['11_RNA_htseq.sh'][11_RNA_htseq_second.sh](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/11_RNA_htseq_second.sh).
 
 **Questions:**
 
