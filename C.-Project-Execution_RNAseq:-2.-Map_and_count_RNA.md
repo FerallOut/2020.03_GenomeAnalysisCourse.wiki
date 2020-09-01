@@ -48,10 +48,10 @@ The code is here: ['11_RNA_htseq.sh'](https://github.com/FerallOut/2020.03_Genom
 - What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
   - The distribution per gene across sample differ among different genes.  Some genes have large variance. Most genes are expressed, having counts  greater than 0. The counts indicating expression depend on the the  research objects are rare or common genes.
   - When doing the graphical representation of the reads, we get the following plots:
-  - ![Distribution of log2-normalized RNA reads](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_RNA_reads_data.png)
-  - 
-  - ![Distribution of log2-normalized RNA reads data_boxplot](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_log2-normalized_RNA_reads_data.png)
-  - ![Distribution of log2-normalized RNA reads](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_log2-normalized_RNA_reads_data_boxplot.png)
+    - ![Distribution of log2-normalized RNA reads](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_RNA_reads_data.png)
+    - ![Distribution of log2-normalized RNA reads data_boxplot](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_log2-normalized_RNA_reads_data.png)
+    - ![Distribution of log2-normalized RNA reads](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/results/reports/11_RNA_htseq_ID_count/Distribution_of_log2-normalized_RNA_reads_data_boxplot.png)
+  - From the first plot of the mapped reads, we can see that the majority of them map to 0, which means there are no reads because those genes are not expressed. To account for this, the counts are normalized and presented as a log-2 graph. This allows us to see the distribution of the other counts. As I have said before, the mapping for Serum_2 was not successful.
 
 ### Post-mapping analyses
 
