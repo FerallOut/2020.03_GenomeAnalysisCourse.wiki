@@ -3,10 +3,11 @@
 ### Genome assembly with Canu 
 Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed for Nanopore or PacBio long-read reads.  
 
-* code in file: ['2_DNA_Canu_PacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/2_DNA_Canu_PacBio.sh)  
+* code in file: ['2_DNA_Canu_PacBio.sh'](https://github.com/FerallOut/2020.03_GenomeAnalysisCourse/blob/master/code/2_DNA_Canu_PacBio_default.sh)  
   
 
 **Questions:** 
+
 1. What information can you get from the plots and reports given by the assembler (if you get any)?  
    * Most informative is '<prefix>.report' because it contains most of the analysis:   
       * the histogram of read lengths  
@@ -22,7 +23,7 @@ Canu is a _​de novo_ whole-genome shotgun (WGS) assembler especially designed 
       * 'evidence' column: a total of 154.1x of raw bases are candidates for correction, which is very good since Canu selects only the longest 40x for correction. So it selects 42.2x for correction that will result in approximately 40x coverage (in the 'corrected' columns).
       * 'rescued' columns: data regarding reads that did not overlap with the rest and were not part of the selected 40x. Usually are part of short plasmids, mitochondria, etc.  
       * 'uncorrected' columns, we get data regarding reads too short to be corrected. 
-    
+   
    * The sequences are saved in various fasta files, depending on what canu did with them:
       * <prefix>.contigs.fasta - all reads which could be assembled and is the primary assembly, including both unique and repetitive elements.  
       * <prefix>.unitigs.fasta - contigs, split at alternate paths in the graph  
